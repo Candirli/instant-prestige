@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Instant Prestige — Carte NFC</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f3ef;
+      color: #171717;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 15px 45px rgba(0,0,0,.10);
+    }
+    .logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      background: #171717;
+      color: #fff;
+      font-size: 25px;
+      font-weight: bold;
+    }
+    h1 { margin: 0; font-size: 28px; }
+    .job { margin: 8px 0 4px; font-weight: 600; }
+    .desc { color: #666; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      margin: 10px 0;
+      border: 0;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .primary { background: #171717; color: white; }
+    .secondary { background: #eeeae3; color: #171717; }
+    .contact {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+      color: #777;
+    }
+    .contact strong { color: #222; }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="logo">IP</div>
+
+    <h1>L'Instant Prestige</h1>
+    <div class="job">Événementiel & Location</div>
+    <p class="desc">
+      Photobooth, Video Booth, sonorisation, décoration et solutions
+      événementielles pour particuliers et entreprises.
+    </p>
+
+    <button class="btn primary" onclick="saveContact()">
+      📲 Enregistrer mon contact
+    </button>
+
+    <a class="btn secondary" href="tel:+33000000000">
+      📞 Appeler
+    </a>
+
+    <a class="btn secondary" href="https://wa.me/33000000000" target="_blank">
+      💬 WhatsApp
+    </a>
+
+    <a class="btn secondary" href="https://www.instagram.com/" target="_blank">
+      📸 Instagram
+    </a>
+
+    <div class="contact">
+      <strong>L'Instant Prestige</strong><br>
+      Événementiel & Location<br>
+      France
+    </div>
+  </main>
+
+<script>
+  // ============================================================
+  // MODIFIE CES INFORMATIONS AVEC TES VRAIES COORDONNÉES
+  // ============================================================
+  const contact = {
+    firstName: "Mesut",
+    lastName: "",
+    company: "L'Instant Prestige",
+    title: "Événementiel & Location",
+    phone: "+33 6 XX XX XX XX",
+    email: "contact@exemple.fr",
+    website: "https://exemple.fr",
+    city: "Andrézieux-Bouthéon",
+    country: "France"
+  };
+
+  function escapeVCard(value) {
+    return String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/\n/g, "\\n")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,");
+  }
+
+  function saveContact() {
+    const vcard =
+`BEGIN:VCARD
+VERSION:3.0
+N:${escapeVCard(contact.lastName)};${escapeVCard(contact.firstName)};;;
+FN:${escapeVCard(contact.firstName + " " + contact.lastName).trim()}
+ORG:${escapeVCard(contact.company)}
+TITLE:${escapeVCard(contact.title)}
+TEL;TYPE=CELL:${escapeVCard(contact.phone)}
+EMAIL:${escapeVCard(contact.email)}
+URL:${escapeVCard(contact.website)}
+ADR;TYPE=WORK:;;${escapeVCard(contact.city)};;;${escapeVCard(contact.country)}
+END:VCARD`;
+
+    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "L-Instant-Prestige.vcf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+</script>
+</body>
+</html>
